@@ -146,7 +146,19 @@ const structuredData = {
       word-wrap: break-word;
     }
 
-    img {
+    :global(#post-body > p),
+    :global(#post-body > ul),
+    :global(#post-body > ol),
+    :global(#post-body > table) {
+      margin-block: 1rem;
+    }
+
+    :global(#post-body img[alt="git stash options"]) {
+      max-height: 300px;
+      object-fit: contain;
+    }
+
+    :global(#post-body img) {
       width: auto;
       height: auto;
       max-width: 100%;

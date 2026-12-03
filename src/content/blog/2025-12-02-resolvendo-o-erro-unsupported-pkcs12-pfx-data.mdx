@@ -1,4 +1,5 @@
 ---
+draft: false
 date: '2025-02-12'
 title: 'Resolvendo o erro Unsupported PKCS12 PFX data'
 description: 'História e solução sobre o problema ocorrido no Node.js'
@@ -38,9 +39,7 @@ Error: Unsupported PKCS12 PFX data
 
 Quando fui procurar na internet e nas IAs da vida, normalmente não se acha muito contexto sobre o erro, somente umas dicas para usar a flag `NODE_OPTIONS=--openssl-legacy-provider` antes de iniciar o serviço e o código volta a funcionar "mágicamente".
 
-<br/>
 __Mas isso é gambiarra!__
-<br/>
 
 Inicialmente eu usei essa flag e o código continuou a funcionar, e simplesmente aceitei. Mas esse erro chegou para mim de novo em outro serviço e resolvi ir mais a fundo para entender.
 
@@ -49,18 +48,14 @@ Como eu já tinha utilizado aquela flag para fazer funcionar o serviço, tinha u
 
 https://github.com/nodejs/node/issues/40672
 
-<br/>
 - Mas o que causa isso?
-<br/>
 
 O erro era realmente no OpenSSL, e isso acontece porque a partir do Node.js 17 foi adotado o OpenSSL 3.0 para substituir o OpenSSL 1.1.1 utilizado anteriormente.
 
 Assim, os certificados com uma criptografia que o OpenSSL classifica como fraca ocasionam um erro no OpenSSL que repassa o erro para o Node.
 
-<br/>
 E aqui você pode ver as mudanças que o OpenSSL 3 fez:
 https://openssl-library.org/news/openssl-3.0-notes/
-
 
 ## Solução:
 Para resolver a criptografia fraca dos certificados, eu utilizei esses dois comandos:
@@ -91,5 +86,5 @@ Para resolver a criptografia fraca dos certificados, eu utilizei esses dois coma
 ```
 
 O primeiro descriptografa o arquivo e gera na saída o certificado e a sua chave privada;
-<br/>
+
 Já o segundo criptografa novamente, só que como está utilizando o OpenSSL 3, ele automaticamente irá utilizar uma cifra mais segura. E então o .pfx está atualizado e pode ser utilizado agora sem erros!
